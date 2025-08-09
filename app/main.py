@@ -20,6 +20,17 @@ from tensorflow.keras.applications.mobilenet_v3 import preprocess_input
 
 app = FastAPI()
 
+from fastapi.middleware.cors import CORSMiddleware
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Or restrict to your React app URL
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
 @register_keras_serializable()
 class ECABlock(tf.keras.layers.Layer):
     def __init__(self, gamma=2, b=1, **kwargs):
